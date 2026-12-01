@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FAILOSOPHY – Interactive Museum of Everyday Failures</title>
+  <script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
+  <style>
+    :root{
+      --bg:#141319;
+      --panel:#1d1b24;
+      --text:#f2f2f4;
+      --muted:#c9c8d2;
+      --lime:#d5ff2f;
+      --purple:#b96dff;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Arial,Helvetica,sans-serif;background:linear-gradient(180deg,#141319,#0f0f14);color:var(--text);line-height:1.5}
+    .wrap{max-width:1200px;margin:auto;padding:24px}
+    .hero{display:grid;grid-template-columns:1.2fr 1fr;gap:24px;align-items:center}
+    .panel{background:var(--panel);border:1px solid rgba(255,255,255,.08);border-radius:20px;overflow:hidden;box-shadow:0 14px 40px rgba(0,0,0,.28)}
+    h1{font-size:clamp(2rem,4vw,4rem);line-height:.95;margin:0 0 10px}
+    h1 .accent{color:var(--lime)}
+    h2{font-size:1.8rem;margin:0 0 10px;color:var(--lime)}
+    h3{font-size:1.2rem;margin:0 0 8px}
+    p{color:var(--muted)}
+    .badge{display:inline-block;background:rgba(213,255,47,.12);color:var(--lime);padding:8px 12px;border-radius:999px;font-weight:700;font-size:.9rem;margin-bottom:12px}
+    img{display:block;width:100%;height:auto}
+    .content{padding:24px}
+    .section{margin-top:30px}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+    .card .content{padding:18px}
+    .station-num{display:inline-block;background:var(--purple);color:white;padding:6px 10px;border-radius:999px;font-weight:700;font-size:.8rem;margin-bottom:8px}
+    .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
+    .btn{display:inline-block;text-decoration:none;padding:12px 16px;border-radius:12px;font-weight:700}
+    .btn.primary{background:var(--lime);color:#141319}
+    .btn.secondary{background:#2b2836;color:#fff;border:1px solid rgba(255,255,255,.1)}
+    model-viewer{width:100%;height:480px;background:#111;border-radius:20px}
+    .note{font-size:.95rem;color:#9c9bb0}
+    footer{margin:34px 0 12px;color:#9c9bb0;text-align:center}
+    @media (max-width:900px){
+      .hero,.grid{grid-template-columns:1fr}
+      model-viewer{height:340px}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hero section">
+      <div>
+        <div class="badge">Research Innovation Prototype</div>
+        <h1>FAIL<span class="accent">OSOPHY</span><br/>The Interactive Museum of Everyday Failures</h1>
+        <p>An interactive museum-inspired innovation to help Gen Z students reframe fear of failure through three stations: <strong>The Failure Gallery</strong>, <strong>The Failure Confession Wall</strong>, and <strong>The Comeback Corner</strong>.</p>
+        <div class="actions">
+          <a class="btn primary" href="FAILOSOPHY_Interactive_Museum_Prototype.mp4">Watch Prototype Video</a>
+          <a class="btn secondary" href="FAILOSOPHY_3D_Prototype.glb">Download 3D Model (.glb)</a>
+        </div>
+      </div>
+      <div class="panel"><img src="failosophy_museum_of_everyday_failures.png" alt="FAILOSOPHY museum overview"></div>
+    </div>
+
+    <div class="section">
+      <h2>3D Prototype Viewer</h2>
+      <div class="panel content">
+        <model-viewer src="FAILOSOPHY_3D_Prototype.glb" poster="FAILOSOPHY_3D_Preview.png" alt="3D prototype model of FAILOSOPHY" camera-controls auto-rotate shadow-intensity="1" exposure="1" ar ar-modes="webxr scene-viewer quick-look"></model-viewer>
+        <p class="note">Tip: You can rotate, zoom, and explore the model. On supported mobile devices, the AR button may appear automatically.</p>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Interactive Stations</h2>
+      <div class="grid">
+        <div class="panel card">
+          <img src="the_failure_gallery_station_1.png" alt="The Failure Gallery station">
+          <div class="content">
+            <div class="station-num">01</div>
+            <h3>The Failure Gallery</h3>
+            <p>Visitors explore real Gen Z failure stories through flip panels, pull-out drawers, and story boards that reveal lessons and next chapters.</p>
+          </div>
+        </div>
+        <div class="panel card">
+          <img src="failure_confession_wall_exhibit.png" alt="The Failure Confession Wall station">
+          <div class="content">
+            <div class="station-num">02</div>
+            <h3>The Failure Confession Wall</h3>
+            <p>Visitors read anonymous stories, share their own experiences, and realise they are not alone in facing setbacks and failures.</p>
+          </div>
+        </div>
+        <div class="panel card">
+          <img src="the_comeback_corner_museum_exhibit.png" alt="The Comeback Corner station">
+          <div class="content">
+            <div class="station-num">03</div>
+            <h3>The Comeback Corner</h3>
+            <p>Visitors use the Comeback Machine to generate a comeback ticket, reflect on what they learned, and plan their next step.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>How to Use This on GitHub Pages</h2>
+      <div class="panel content">
+        <ol>
+          <li>Create a new public repository on GitHub.</li>
+          <li>Upload all files from this package into the repository root.</li>
+          <li>Go to <strong>Settings → Pages</strong>.</li>
+          <li>Choose <strong>Deploy from a branch</strong>, select <strong>main</strong> and <strong>/(root)</strong>, then save.</li>
+          <li>Wait a few minutes and open the GitHub Pages URL.</li>
+        </ol>
+        <p class="note">Recommended for poster use: place a screenshot of the overview image on the poster and add a QR code linking to the GitHub Pages site.</p>
+      </div>
+    </div>
+
+    <footer>FAILOSOPHY Prototype Package • Prepared for GitHub Pages</footer>
+  </div>
+</body>
+</html>
